@@ -3,13 +3,17 @@
 <head>
   <meta charset="utf-8" />
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-  <title>Presentación - EvyNedi</title>
+  <meta http-equiv="refresh" content="2;url=presentacion.html" />
+  <title>Cargando - EvyNedi</title>
 
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500;600;700&family=Wix+Madefor+Display:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
 
   <script>
+    if (localStorage.getItem("evynedi-theme") === "light") {
+      document.documentElement.classList.remove("dark");
+    }
+
     tailwind.config = {
       darkMode: "class",
       theme: {
@@ -30,116 +34,64 @@
             "sans": ["Instrument Sans", "sans-serif"],
             "mono": ["Red Hat Mono", "monospace"],
           },
-          borderRadius: {
-            "DEFAULT": "0.5rem",
-            "lg": "0.75rem",
-            "xl": "1rem",
-            "full": "9999px",
-          },
         },
       },
     };
   </script>
 
   <style>
-    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
     body { font-family: 'Instrument Sans', sans-serif; }
     .font-display { font-family: 'Wix Madefor Display', sans-serif; }
     .font-mono { font-family: 'Red Hat Mono', monospace; }
+
+    @keyframes loadProgress {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
+    .progress-fill {
+      animation: loadProgress 2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
   </style>
 </head>
 
-<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased min-h-screen flex flex-col selection:bg-primary selection:text-white transition-colors duration-200">
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased min-h-screen flex items-center justify-center p-6 selection:bg-primary selection:text-white">
 
-  <header class="sticky top-0 z-50 w-full bg-surface-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-border-light dark:border-border-dark">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="index.html" class="flex items-center gap-3 shrink-0 group focus:outline-none">
-        <div class="flex flex-col">
-          <span class="font-display font-bold text-xl tracking-tight text-slate-900 dark:text-white group-hover:text-primary transition-colors">EvyNedi</span>
-          <span class="text-[10px] font-mono uppercase tracking-wider text-text-secondary-light dark:text-text-secondary-dark hidden sm:block">Entornos Virtuales y Negocios Digitales</span>
-        </div>
+  <main class="w-full max-w-sm flex flex-col items-center text-center">
+    <!-- Spinner + Marca -->
+    <div class="relative flex items-center justify-center w-16 h-16 mb-6">
+      <span class="absolute inset-0 rounded-full border-2 border-border-light dark:border-border-dark"></span>
+      <span class="absolute inset-0 rounded-full border-2 border-transparent border-t-primary animate-spin"></span>
+      <span class="font-display font-bold text-lg text-primary tracking-tight">EN</span>
+    </div>
+
+    <h1 class="font-display font-bold text-3xl tracking-tight text-slate-900 dark:text-white">
+      EvyNedi
+    </h1>
+    <p class="mt-1.5 text-[11px] font-mono uppercase tracking-wider text-text-secondary-light dark:text-text-secondary-dark">
+      Entornos Virtuales y Negocios Digitales
+    </p>
+
+    <!-- Barra de progreso de 2 segundos -->
+    <div class="w-full h-1.5 mt-7 rounded-full bg-slate-200 dark:bg-surface-dark border border-border-light dark:border-border-dark overflow-hidden">
+      <div class="h-full bg-primary rounded-full progress-fill"></div>
+    </div>
+
+    <p class="mt-3 text-xs font-mono text-text-secondary-light dark:text-text-secondary-dark">
+      Iniciando presentación...
+    </p>
+
+    <noscript>
+      <a href="presentacion.html" class="mt-4 inline-block text-xs font-medium text-primary underline">
+        Continuar a presentación
       </a>
-
-      <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-1 lg:gap-2">
-        <a href="index.html" aria-current="page" class="px-3 py-2 rounded-lg text-sm font-semibold text-primary bg-primary/10 dark:bg-primary/20 transition-colors">Presentación</a>
-        <a href="inicio.html" class="px-3 py-2 rounded-lg text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-surface-dark transition-colors">Inicio</a>
-        <a href="materias.html" class="px-3 py-2 rounded-lg text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-surface-dark transition-colors">Materias</a>
-        <a href="profesiones.html" class="px-3 py-2 rounded-lg text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-surface-dark transition-colors">Profesiones</a>
-        <a href="proyectos.html" class="px-3 py-2 rounded-lg text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-surface-dark transition-colors">Proyectos</a>
-      </nav>
-
-      <div class="flex items-center gap-2 sm:gap-3">
-        <button id="theme-toggle" type="button" aria-label="Cambiar tema" class="p-2 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-surface-dark transition-colors focus:outline-none focus:ring-2 focus:ring-primary">
-          <span class="material-symbols-outlined dark:hidden text-[20px]">dark_mode</span>
-          <span class="material-symbols-outlined hidden dark:inline text-[20px]">light_mode</span>
-        </button>
-        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú" class="md:hidden p-2 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-surface-dark transition-colors">
-          <span id="mobile-menu-icon" class="material-symbols-outlined text-[24px]">menu</span>
-        </button>
-      </div>
-    </div>
-
-    <div id="mobile-menu" class="hidden md:hidden bg-surface-light dark:bg-surface-dark border-b border-border-light dark:border-border-dark px-4 pt-2 pb-4 space-y-1">
-      <a href="index.html" aria-current="page" class="block px-3 py-2 rounded-lg text-base font-semibold text-primary bg-primary/10 dark:bg-primary/20">Presentación</a>
-      <a href="inicio.html" class="block px-3 py-2 rounded-lg text-base font-medium text-text-secondary-light dark:text-text-secondary-dark hover:bg-slate-100 dark:hover:bg-background-dark">Inicio</a>
-      <a href="materias.html" class="block px-3 py-2 rounded-lg text-base font-medium text-text-secondary-light dark:text-text-secondary-dark hover:bg-slate-100 dark:hover:bg-background-dark">Materias</a>
-      <a href="profesiones.html" class="block px-3 py-2 rounded-lg text-base font-medium text-text-secondary-light dark:text-text-secondary-dark hover:bg-slate-100 dark:hover:bg-background-dark">Profesiones</a>
-      <a href="proyectos.html" class="block px-3 py-2 rounded-lg text-base font-medium text-text-secondary-light dark:text-text-secondary-dark hover:bg-slate-100 dark:hover:bg-background-dark">Proyectos</a>
-    </div>
-  </header>
-
-  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 pb-28">
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-      <div class="lg:col-span-7 space-y-6">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary font-mono text-xs font-medium">
-          <span class="material-symbols-outlined text-[16px]">auto_awesome</span>
-          Presentación · EVND
-        </div>
-
-        <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
-          Bienvenido a <span class="text-primary">EvyNedi:</span>
-        </h1>
-
-        <p class="text-base sm:text-lg text-text-secondary-light dark:text-text-secondary-dark leading-relaxed max-w-2xl">
-          Descubre de qué trata la carrera de Entornos Virtuales y Negocios Digitales. Entra al Inicio para explorar libremente las secciones de Materias, Profesiones y Proyectos realizados por el grupo.
-        </p>
-      </div>
-
-      <div class="lg:col-span-5 flex justify-center lg:justify-end">
-        <div class="w-full max-w-md aspect-square rounded-2xl bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark overflow-hidden shadow-sm">
-          <img src="assets/images/BANNER.png" alt="Banner EvyNedi" class="w-full h-full object-cover" />
-        </div>
-      </div>
-    </section>
+    </noscript>
   </main>
 
-  <nav aria-label="Continuar a Inicio" class="fixed bottom-0 inset-x-0 z-40 w-full bg-surface-light/95 dark:bg-background-dark/95 backdrop-blur-md border-t border-border-light dark:border-border-dark">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <span class="font-mono text-xs text-text-secondary-light dark:text-text-secondary-dark">Presentación · EvyNedi</span>
-      <a href="inicio.html" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-primary hover:bg-primary/90 text-white text-sm font-medium transition-colors">
-        <span>Continuar a Inicio</span>
-        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
-      </a>
-    </div>
-  </nav>
-
   <script>
-    (function () {
-      const htmlEl = document.documentElement;
-      if (localStorage.getItem("evynedi-theme") === "light") htmlEl.classList.remove("dark");
-      document.getElementById("theme-toggle")?.addEventListener("click", () => {
-        const isDark = htmlEl.classList.toggle("dark");
-        localStorage.setItem("evynedi-theme", isDark ? "dark" : "light");
-      });
-      const menuBtn = document.getElementById("mobile-menu-btn");
-      const menu = document.getElementById("mobile-menu");
-      const menuIcon = document.getElementById("mobile-menu-icon");
-      menuBtn?.addEventListener("click", () => {
-        const expanded = !menu.classList.toggle("hidden");
-        menuBtn.setAttribute("aria-expanded", String(expanded));
-        menuIcon.textContent = expanded ? "close" : "menu";
-      });
-    })();
+    setTimeout(function () {
+      window.location.replace("presentacion.html");
+    }, 2000);
   </script>
 </body>
 </html>
