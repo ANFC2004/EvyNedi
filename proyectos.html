@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Proyectos - EvyNedi</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500;600;700&family=Wix+Madefor+Display:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#137fec",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101922",
+            "surface-dark": "#16212c",
+            "surface-light": "#ffffff",
+            "border-dark": "#233648",
+            "border-light": "#e2e8f0",
+            "text-secondary-dark": "#92adc9",
+            "text-secondary-light": "#475569",
+          },
+          fontFamily: {
+            "display": ["Wix Madefor Display", "Instrument Sans", "sans-serif"],
+            "sans": ["Instrument Sans", "sans-serif"],
+            "mono": ["Red Hat Mono", "monospace"],
+          },
+          borderRadius: {
+            "DEFAULT": "0.5rem",
+            "lg": "0.75rem",
+            "xl": "1rem",
+            "full": "9999px",
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    body { font-family: 'Instrument Sans', sans-serif; }
+    .font-display { font-family: 'Wix Madefor Display', sans-serif; }
+    .font-mono { font-family: 'Red Hat Mono', monospace; }
+  </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased min-h-screen flex flex-col selection:bg-primary selection:text-white transition-colors duration-200">
+
+  <header class="sticky top-0 z-50 w-full bg-surface-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-border-light dark:border-border-dark">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 shrink-0 group focus:outline-none">
+        <div class="flex flex-col">
+          <span class="font-display font-bold text-xl tracking-tight text-slate-900 dark:text-white group-hover:text-primary transition-colors">EvyNedi</span>
+          <span class="text-[10px] font-mono uppercase tracking-wider text-text-secondary-light dark:text-text-secondary-dark hidden sm:block">Entornos Virtuales y Negocios Digitales</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-1 lg:gap-2">
+        <a href="index.html" class="px-3 py-2 rounded-lg text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-surface-dark transition-colors">Presentación</a>
+        <a href="Inicio.html" class="px-3 py-2 rounded-lg text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-surface-dark transition-colors">Inicio</a>
+        <a href="Materias.html" class="px-3 py-2 rounded-lg text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-surface-dark transition-colors">Materias</a>
+        <a href="Profesiones.html" class="px-3 py-2 rounded-lg text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-surface-dark transition-colors">Profesiones</a>
+        <a href="Proyectos.html" aria-current="page" class="px-3 py-2 rounded-lg text-sm font-semibold text-primary bg-primary/10 dark:bg-primary/20 transition-colors">Proyectos</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="theme-toggle" type="button" aria-label="Cambiar tema" class="p-2 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-surface-dark transition-colors focus:outline-none focus:ring-2 focus:ring-primary">
+          <span class="material-symbols-outlined dark:hidden text-[20px]">dark_mode</span>
+          <span class="material-symbols-outlined hidden dark:inline text-[20px]">light_mode</span>
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú" class="md:hidden p-2 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-surface-dark transition-colors">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-[24px]">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-surface-light dark:bg-surface-dark border-b border-border-light dark:border-border-dark px-4 pt-2 pb-4 space-y-1">
+      <a href="index.html" class="block px-3 py-2 rounded-lg text-base font-medium text-text-secondary-light dark:text-text-secondary-dark hover:bg-slate-100 dark:hover:bg-background-dark">Presentación</a>
+      <a href="Inicio.html" class="block px-3 py-2 rounded-lg text-base font-medium text-text-secondary-light dark:text-text-secondary-dark hover:bg-slate-100 dark:hover:bg-background-dark">Inicio</a>
+      <a href="Materias.html" class="block px-3 py-2 rounded-lg text-base font-medium text-text-secondary-light dark:text-text-secondary-dark hover:bg-slate-100 dark:hover:bg-background-dark">Materias</a>
+      <a href="Profesiones.html" class="block px-3 py-2 rounded-lg text-base font-medium text-text-secondary-light dark:text-text-secondary-dark hover:bg-slate-100 dark:hover:bg-background-dark">Profesiones</a>
+      <a href="Proyectos.html" aria-current="page" class="block px-3 py-2 rounded-lg text-base font-semibold text-primary bg-primary/10 dark:bg-primary/20">Proyectos</a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 pb-28">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-primary/10 text-primary font-mono text-xs font-medium mb-3">
+          <span class="material-symbols-outlined text-[16px]">deployed_code</span>
+          Sección · Proyectos y Prácticas
+        </div>
+        <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+          Proyectos Realizados por el Grupo
+        </h1>
+        <p class="mt-2 text-text-secondary-light dark:text-text-secondary-dark max-w-2xl">
+          Muestra de prácticas y proyectos desarrollados en la carrera. Filtra por categoría o revisa los detalles de cada trabajo.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar proyectos y prácticas">
+        <button type="button" data-filter="todos" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-semibold bg-primary text-white transition-colors">Todos</button>
+        <button type="button" data-filter="practicas" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-medium bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark text-slate-700 dark:text-slate-200 hover:border-primary transition-colors">Prácticas</button>
+        <button type="button" data-filter="proyectos" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-medium bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark text-slate-700 dark:text-slate-200 hover:border-primary transition-colors">Proyectos</button>
+      </div>
+    </div>
+
+    <section aria-label="Lista de proyectos y prácticas" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Práctica 1 · ptc1 -->
+      <article data-category="practicas" class="proyecto-card group bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-xl overflow-hidden flex flex-col justify-between hover:border-primary/60 transition-all shadow-sm">
+        <div>
+          <div class="aspect-video w-full bg-slate-200 dark:bg-slate-800 relative overflow-hidden">
+            <img src="assets/images/ptc1.png" alt="Modelado 3D de Estructura Pentagonal en Blender" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-background-dark/80 text-white font-mono text-[11px]">PRAC-01 · PRÁCTICA</span>
+            <button type="button" data-zoom-src="assets/images/ptc1.png" data-zoom-title="Modelado 3D de Estructura Pentagonal" aria-label="Ampliar imagen de Modelado 3D de Estructura Pentagonal" class="zoom-img-btn absolute top-3 right-3 p-1.5 rounded-lg bg-background-dark/80 hover:bg-primary text-white transition-colors focus:outline-none focus:ring-2 focus:ring-primary">
+              <span class="material-symbols-outlined text-[18px] block">zoom_in</span>
+            </button>
+          </div>
+          <div class="p-5">
+            <span class="text-xs font-mono text-primary">Práctica 1 · Modelado 3D en Blender</span>
+            <h2 class="mt-1 font-display text-xl font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">Modelado 3D de Estructura Pentagonal</h2>
+            <p class="mt-2 text-sm text-text-secondary-light dark:text-text-secondary-dark leading-relaxed">
+              Elaboración del modelado 3D de una estructura pentagonal escalonada y modular desarrollada en Blender.
+            </p>
+          </div>
+        </div>
+        <div class="px-5 pb-5 pt-2 border-t border-border-light/60 dark:border-border-dark/60">
+          <button type="button" data-modal-title="Modelado 3D de Estructura Pentagonal" data-modal-tag="PRAC-01 · Blender 5.3" data-modal-desc="Práctica enfocada en el modelado tridimensional en Blender 5.3, construyendo una estructura arquitectónica pentagonal concéntrica con niveles escalonados, pasillos interiores, módulos auxiliares y trabajo preciso de geometría y proporciones." class="open-detail-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary hover:bg-primary/90 text-white text-sm font-medium transition-colors">
+            <span>Ver detalle</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Práctica 2 · ptc2 -->
+      <article data-category="practicas" class="proyecto-card group bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-xl overflow-hidden flex flex-col justify-between hover:border-primary/60 transition-all shadow-sm">
+        <div>
+          <div class="aspect-video w-full bg-slate-200 dark:bg-slate-800 relative overflow-hidden">
+            <img src="assets/images/ptc2.png" alt="Modelado 3D de Terminal de Pago a Color en Blender" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-background-dark/80 text-white font-mono text-[11px]">PRAC-02 · PRÁCTICA</span>
+            <button type="button" data-zoom-src="assets/images/ptc2.png" data-zoom-title="Modelado 3D de Terminal de Pago a Color" aria-label="Ampliar imagen de Modelado 3D de Terminal de Pago a Color" class="zoom-img-btn absolute top-3 right-3 p-1.5 rounded-lg bg-background-dark/80 hover:bg-primary text-white transition-colors focus:outline-none focus:ring-2 focus:ring-primary">
+              <span class="material-symbols-outlined text-[18px] block">zoom_in</span>
+            </button>
+          </div>
+          <div class="p-5">
+            <span class="text-xs font-mono text-primary">Práctica 2 · Modelado 3D en Blender</span>
+            <h2 class="mt-1 font-display text-xl font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">Modelado 3D de Terminal de Pago a Color</h2>
+            <p class="mt-2 text-sm text-text-secondary-light dark:text-text-secondary-dark leading-relaxed">
+              Elaboración del modelado 3D de una terminal punto de venta a color en Blender, detallando carcasa, pantalla y teclado.
+            </p>
+          </div>
+        </div>
+        <div class="px-5 pb-5 pt-2 border-t border-border-light/60 dark:border-border-dark/60">
+          <button type="button" data-modal-title="Modelado 3D de Terminal de Pago a Color" data-modal-tag="PRAC-02 · Blender 5.3" data-modal-desc="Práctica desarrollada en Blender 5.3 consistente en el modelado tridimensional de una terminal de pago electrónica con materiales y colores aplicados, incorporando cuerpo ergonómico, pantalla, ranura inferior y matriz de botones numéricos y de función (rojo, amarillo y verde)." class="open-detail-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary hover:bg-primary/90 text-white text-sm font-medium transition-colors">
+            <span>Ver detalle</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Proyecto 1 · pry1 -->
+      <article data-category="proyectos" class="proyecto-card group bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-xl overflow-hidden flex flex-col justify-between hover:border-primary/60 transition-all shadow-sm">
+        <div>
+          <div class="aspect-video w-full bg-slate-200 dark:bg-slate-800 relative overflow-hidden">
+            <img src="assets/images/pry1.png" alt="Aplicación web GIRS" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-background-dark/80 text-white font-mono text-[11px]">PROY-01 · PROYECTO</span>
+            <button type="button" data-zoom-src="assets/images/pry1.png" data-zoom-title="Aplicación Web GIRS" aria-label="Ampliar imagen de Aplicación Web GIRS" class="zoom-img-btn absolute top-3 right-3 p-1.5 rounded-lg bg-background-dark/80 hover:bg-primary text-white transition-colors focus:outline-none focus:ring-2 focus:ring-primary">
+              <span class="material-symbols-outlined text-[18px] block">zoom_in</span>
+            </button>
+          </div>
+          <div class="p-5">
+            <span class="text-xs font-mono text-primary">Aplicaciones Web · Proyecto de Grupo</span>
+            <h2 class="mt-1 font-display text-xl font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">Aplicación Web GIRS</h2>
+            <p class="mt-2 text-sm text-text-secondary-light dark:text-text-secondary-dark leading-relaxed">
+              Proyecto desarrollado para la materia de Aplicaciones Web.
+            </p>
+          </div>
+        </div>
+        <div class="px-5 pb-5 pt-2 border-t border-border-light/60 dark:border-border-dark/60">
+          <a href="https://anfc2004.github.io/GIRS/index.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary hover:bg-primary/90 text-white text-sm font-medium transition-colors">
+            <span>Ir al sitio</span>
+            <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+          </a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <nav aria-label="Volver a Inicio" class="fixed bottom-0 inset-x-0 z-40 w-full bg-surface-light/95 dark:bg-background-dark/95 backdrop-blur-md border-t border-border-light dark:border-border-dark">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="Inicio.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark hover:border-primary text-sm font-medium transition-colors">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+        <span>Volver a Inicio</span>
+      </a>
+      <span class="font-mono text-xs text-text-secondary-light dark:text-text-secondary-dark">Sección: Proyectos y Prácticas</span>
+    </div>
+  </nav>
+
+  <!-- Modal de ampliación de imagen -->
+  <div id="image-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-xs p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-2xl max-w-4xl w-full p-4 sm:p-5 shadow-2xl">
+      <div class="flex items-center justify-between gap-4 pb-3 border-b border-border-light dark:border-border-dark">
+        <h3 id="lightbox-title" class="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white"></h3>
+        <button id="close-lightbox-btn" type="button" aria-label="Cerrar imagen ampliada" class="p-1.5 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-background-dark transition-colors">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div class="mt-4 flex items-center justify-center bg-slate-100 dark:bg-background-dark rounded-xl overflow-hidden max-h-[75vh]">
+        <img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-auto max-w-full object-contain" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de detalle -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-2xl max-w-lg w-full p-6 shadow-xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="modal-tag" class="inline-block px-2.5 py-1 rounded-md bg-primary/10 text-primary font-mono text-xs font-semibold mb-2"></span>
+          <h3 id="modal-title" class="font-display text-2xl font-bold text-slate-900 dark:text-white"></h3>
+        </div>
+        <button id="close-modal-btn" type="button" aria-label="Cerrar" class="p-1.5 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:bg-slate-100 dark:hover:bg-background-dark">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <p id="modal-desc" class="mt-4 text-sm text-text-secondary-light dark:text-text-secondary-dark leading-relaxed"></p>
+      <div class="mt-6 flex items-center justify-end">
+        <button id="modal-cancel-btn" type="button" class="px-4 py-2 rounded-lg bg-primary hover:bg-primary/90 text-white text-sm font-medium">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      if (localStorage.getItem("evynedi-theme") === "light") htmlEl.classList.remove("dark");
+      document.getElementById("theme-toggle")?.addEventListener("click", () => {
+        const isDark = htmlEl.classList.toggle("dark");
+        localStorage.setItem("evynedi-theme", isDark ? "dark" : "light");
+      });
+
+      const menuBtn = document.getElementById("mobile-menu-btn");
+      const menu = document.getElementById("mobile-menu");
+      const menuIcon = document.getElementById("mobile-menu-icon");
+      menuBtn?.addEventListener("click", () => {
+        const expanded = !menu.classList.toggle("hidden");
+        menuBtn.setAttribute("aria-expanded", String(expanded));
+        menuIcon.textContent = expanded ? "close" : "menu";
+      });
+
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const cards = document.querySelectorAll(".proyecto-card");
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const filter = btn.getAttribute("data-filter");
+          filterButtons.forEach((b) => {
+            b.classList.remove("bg-primary", "text-white", "font-semibold");
+            b.classList.add("bg-surface-light", "dark:bg-surface-dark", "border", "border-border-light", "dark:border-border-dark", "text-slate-700", "dark:text-slate-200", "font-medium");
+          });
+          btn.classList.remove("bg-surface-light", "dark:bg-surface-dark", "border", "border-border-light", "dark:border-border-dark", "text-slate-700", "dark:text-slate-200", "font-medium");
+          btn.classList.add("bg-primary", "text-white", "font-semibold");
+          cards.forEach((card) => {
+            card.classList.toggle("hidden", filter !== "todos" && card.getAttribute("data-category") !== filter);
+          });
+        });
+      });
+
+      const lightbox = document.getElementById("image-lightbox");
+      const lightboxImg = document.getElementById("lightbox-img");
+      const lightboxTitle = document.getElementById("lightbox-title");
+      const closeLightbox = () => {
+        lightbox.classList.add("hidden");
+        lightbox.classList.remove("flex");
+        lightboxImg.src = "";
+      };
+      document.querySelectorAll(".zoom-img-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          lightboxImg.src = btn.dataset.zoomSrc;
+          lightboxImg.alt = btn.dataset.zoomTitle;
+          lightboxTitle.textContent = btn.dataset.zoomTitle;
+          lightbox.classList.remove("hidden");
+          lightbox.classList.add("flex");
+        });
+      });
+      document.getElementById("close-lightbox-btn")?.addEventListener("click", closeLightbox);
+      lightbox?.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+
+      const modal = document.getElementById("detail-modal");
+      const closeModal = () => { modal.classList.add("hidden"); modal.classList.remove("flex"); };
+      document.querySelectorAll(".open-detail-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.getElementById("modal-title").textContent = btn.dataset.modalTitle;
+          document.getElementById("modal-tag").textContent = btn.dataset.modalTag;
+          document.getElementById("modal-desc").textContent = btn.dataset.modalDesc;
+          modal.classList.remove("hidden");
+          modal.classList.add("flex");
+        });
+      });
+      document.getElementById("close-modal-btn")?.addEventListener("click", closeModal);
+      document.getElementById("modal-cancel-btn")?.addEventListener("click", closeModal);
+      modal?.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeLightbox();
+          closeModal();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Profesiones - EvyNedi</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500;600;700&family=Wix+Madefor+Display:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#137fec",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101922",
+            "surface-dark": "#16212c",
+            "surface-light": "#ffffff",
+            "border-dark": "#233648",
+            "border-light": "#e2e8f0",
+            "text-secondary-dark": "#92adc9",
+            "text-secondary-light": "#475569",
+          },
+          fontFamily: {
+            "display": ["Wix Madefor Display", "Instrument Sans", "sans-serif"],
+            "sans": ["Instrument Sans", "sans-serif"],
+            "mono": ["Red Hat Mono", "monospace"],
+          },
+          borderRadius: {
+            "DEFAULT": "0.5rem",
+            "lg": "0.75rem",
+            "xl": "1rem",
+            "full": "9999px",
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    body { font-family: 'Instrument Sans', sans-serif; }
+    .font-display { font-family: 'Wix Madefor Display', sans-serif; }
+    .font-mono { font-family: 'Red Hat Mono', monospace; }
+  </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased min-h-screen flex flex-col selection:bg-primary selection:text-white transition-colors duration-200">
+
+  <header class="sticky top-0 z-50 w-full bg-surface-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-border-light dark:border-border-dark">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 shrink-0 group focus:outline-none">
+        <div class="flex flex-col">
+          <span class="font-display font-bold text-xl tracking-tight text-slate-900 dark:text-white group-hover:text-primary transition-colors">EvyNedi</span>
+          <span class="text-[10px] font-mono uppercase tracking-wider text-text-secondary-light dark:text-text-secondary-dark hidden sm:block">Entornos Virtuales y Negocios Digitales</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-1 lg:gap-2">
+        <a href="index.html" class="px-3 py-2 rounded-lg text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-surface-dark transition-colors">Presentación</a>
+        <a href="Inicio.html" class="px-3 py-2 rounded-lg text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-surface-dark transition-colors">Inicio</a>
+        <a href="Materias.html" class="px-3 py-2 rounded-lg text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-surface-dark transition-colors">Materias</a>
+        <a href="Profesiones.html" aria-current="page" class="px-3 py-2 rounded-lg text-sm font-semibold text-primary bg-primary/10 dark:bg-primary/20 transition-colors">Profesiones</a>
+        <a href="Proyectos.html" class="px-3 py-2 rounded-lg text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-surface-dark transition-colors">Proyectos</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="theme-toggle" type="button" aria-label="Cambiar tema" class="p-2 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-surface-dark transition-colors focus:outline-none focus:ring-2 focus:ring-primary">
+          <span class="material-symbols-outlined dark:hidden text-[20px]">dark_mode</span>
+          <span class="material-symbols-outlined hidden dark:inline text-[20px]">light_mode</span>
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú" class="md:hidden p-2 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-surface-dark transition-colors">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-[24px]">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-surface-light dark:bg-surface-dark border-b border-border-light dark:border-border-dark px-4 pt-2 pb-4 space-y-1">
+      <a href="index.html" class="block px-3 py-2 rounded-lg text-base font-medium text-text-secondary-light dark:text-text-secondary-dark hover:bg-slate-100 dark:hover:bg-background-dark">Presentación</a>
+      <a href="Inicio.html" class="block px-3 py-2 rounded-lg text-base font-medium text-text-secondary-light dark:text-text-secondary-dark hover:bg-slate-100 dark:hover:bg-background-dark">Inicio</a>
+      <a href="Materias.html" class="block px-3 py-2 rounded-lg text-base font-medium text-text-secondary-light dark:text-text-secondary-dark hover:bg-slate-100 dark:hover:bg-background-dark">Materias</a>
+      <a href="Profesiones.html" aria-current="page" class="block px-3 py-2 rounded-lg text-base font-semibold text-primary bg-primary/10 dark:bg-primary/20">Profesiones</a>
+      <a href="Proyectos.html" class="block px-3 py-2 rounded-lg text-base font-medium text-text-secondary-light dark:text-text-secondary-dark hover:bg-slate-100 dark:hover:bg-background-dark">Proyectos</a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 pb-28">
+    <div class="mb-8">
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-primary/10 text-primary font-mono text-xs font-medium mb-3">
+        <span class="material-symbols-outlined text-[16px]">work</span>
+        Sección · Profesiones (8)
+      </div>
+      <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+        Profesiones y Campo Laboral
+      </h1>
+      <p class="mt-2 text-text-secondary-light dark:text-text-secondary-dark max-w-2xl">
+        Perfiles profesionales vinculados directamente con las materias de la carrera. Pulsa "Ver detalle" en cualquiera para revisar su alcance y materias relacionadas.
+      </p>
+    </div>
+
+    <section aria-label="Lista de profesiones" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- 01 · P1 -->
+      <article class="group bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-xl overflow-hidden flex flex-col justify-between hover:border-primary/60 transition-all shadow-sm">
+        <div>
+          <div class="aspect-video w-full bg-slate-200 dark:bg-slate-800 relative overflow-hidden">
+            <img src="assets/images/P1.png" alt="Desarrollador Front-End, Back-End o Full Stack" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-background-dark/80 text-white font-mono text-[11px]">DFEBEFS</span>
+          </div>
+          <div class="p-5">
+            <h2 class="font-display text-xl font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">Desarrollador Front-End, Back-End o Full Stack</h2>
+            <p class="mt-2 text-sm text-text-secondary-light dark:text-text-secondary-dark leading-relaxed">
+              Construcción de interfaces web, lógica de servidor, integración con bases de datos y aplicaciones completas.
+            </p>
+          </div>
+        </div>
+        <div class="px-5 pb-5 pt-2 border-t border-border-light/60 dark:border-border-dark/60">
+          <button type="button" data-modal-title="Desarrollador Front-End, Back-End o Full Stack" data-modal-tag="P1 · Aplicaciones Web, POO, PE y BD" data-modal-desc="Desarrolla soluciones web integrales abarcando la interfaz visual, la lógica del lado del servidor y la conexión con bases de datos, apoyándose en Aplicaciones Web, Programación Orientada a Objetos, Programación Estructurada y Bases de Datos." class="open-detail-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary hover:bg-primary/90 text-white text-sm font-medium transition-colors">
+            <span>Ver detalle</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- 02 · P2 -->
+      <article class="group bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-xl overflow-hidden flex flex-col justify-between hover:border-primary/60 transition-all shadow-sm">
+        <div>
+          <div class="aspect-video w-full bg-slate-200 dark:bg-slate-800 relative overflow-hidden">
+            <img src="assets/images/P2.png" alt="Desarrollador de videojuegos" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-background-dark/80 text-white font-mono text-[11px]">DV</span>
+          </div>
+          <div class="p-5">
+            <h2 class="font-display text-xl font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">Desarrollador de videojuegos</h2>
+            <p class="mt-2 text-sm text-text-secondary-light dark:text-text-secondary-dark leading-relaxed">
+              Programación de mecánicas interactivas, escenarios y personajes en 3D, animación y recursos audiovisuales.
+            </p>
+          </div>
+        </div>
+        <div class="px-5 pb-5 pt-2 border-t border-border-light/60 dark:border-border-dark/60">
+          <button type="button" data-modal-title="Desarrollador de videojuegos" data-modal-tag="P2 · MYAD, POO y DDYPA" data-modal-desc="Crea experiencias interactivas y videojuegos integrando lógica orientada a objetos, modelado y animación digital, además de diseño digital y producción audiovisual." class="open-detail-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary hover:bg-primary/90 text-white text-sm font-medium transition-colors">
+            <span>Ver detalle</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- 03 · P3 -->
+      <article class="group bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-xl overflow-hidden flex flex-col justify-between hover:border-primary/60 transition-all shadow-sm">
+        <div>
+          <div class="aspect-video w-full bg-slate-200 dark:bg-slate-800 relative overflow-hidden">
+            <img src="assets/images/P3.png" alt="Creador de contenidos digitales" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-background-dark/80 text-white font-mono text-[11px]">CCD</span>
+          </div>
+          <div class="p-5">
+            <h2 class="font-display text-xl font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">Creador de contenidos digitales</h2>
+            <p class="mt-2 text-sm text-text-secondary-light dark:text-text-secondary-dark leading-relaxed">
+              Producción audiovisual, piezas gráficas, animación y recursos multimedia para plataformas y entornos digitales.
+            </p>
+          </div>
+        </div>
+        <div class="px-5 pb-5 pt-2 border-t border-border-light/60 dark:border-border-dark/60">
+          <button type="button" data-modal-title="Creador de contenidos digitales" data-modal-tag="P3 · DDYPA y MYAD" data-modal-desc="Elabora recursos gráficos, animaciones y piezas audiovisuales con identidad visual y narrativa digital, respaldado por Diseño Digital y Producción Audiovisual y Modelado y Animación Digital." class="open-detail-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary hover:bg-primary/90 text-white text-sm font-medium transition-colors">
+            <span>Ver detalle</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- 04 · P4 -->
+      <article class="group bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-xl overflow-hidden flex flex-col justify-between hover:border-primary/60 transition-all shadow-sm">
+        <div>
+          <div class="aspect-video w-full bg-slate-200 dark:bg-slate-800 relative overflow-hidden">
+            <img src="assets/images/P4.png" alt="Ingeniero de redes digitales" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-background-dark/80 text-white font-mono text-[11px]">IRD</span>
+          </div>
+          <div class="p-5">
+            <h2 class="font-display text-xl font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">Ingeniero de redes digitales</h2>
+            <p class="mt-2 text-sm text-text-secondary-light dark:text-text-secondary-dark leading-relaxed">
+              Diseño, interconexión y operación de redes de datos, direccionamiento IP, conmutación y enrutamiento.
+            </p>
+          </div>
+        </div>
+        <div class="px-5 pb-5 pt-2 border-t border-border-light/60 dark:border-border-dark/60">
+          <button type="button" data-modal-title="Ingeniero de redes digitales" data-modal-tag="P4 · FR y CYER" data-modal-desc="Estructura y da soporte a infraestructuras de comunicación digital mediante Fundamentos de Redes y Conmutación y Enrutamiento de Redes." class="open-detail-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary hover:bg-primary/90 text-white text-sm font-medium transition-colors">
+            <span>Ver detalle</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- 05 · P5 -->
+      <article class="group bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-xl overflow-hidden flex flex-col justify-between hover:border-primary/60 transition-all shadow-sm">
+        <div>
+          <div class="aspect-video w-full bg-slate-200 dark:bg-slate-800 relative overflow-hidden">
+            <img src="assets/images/P5.png" alt="Administrador de redes" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-background-dark/80 text-white font-mono text-[11px]">AR</span>
+          </div>
+          <div class="p-5">
+            <h2 class="font-display text-xl font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">Administrador de redes</h2>
+            <p class="mt-2 text-sm text-text-secondary-light dark:text-text-secondary-dark leading-relaxed">
+              Mantenimiento, segmentación, diagnóstico y continuidad operativa de redes y sistemas operativos.
+            </p>
+          </div>
+        </div>
+        <div class="px-5 pb-5 pt-2 border-t border-border-light/60 dark:border-border-dark/60">
+          <button type="button" data-modal-title="Administrador de redes" data-modal-tag="P5 · FR, CYER y SO" data-modal-desc="Supervisa el funcionamiento cotidiano de redes locales y servicios asociados, combinando Fundamentos de Redes, Conmutación y Enrutamiento de Redes y Sistemas Operativos." class="open-detail-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary hover:bg-primary/90 text-white text-sm font-medium transition-colors">
+            <span>Ver detalle</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- 06 · P6 -->
+      <article class="group bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-xl overflow-hidden flex flex-col justify-between hover:border-primary/60 transition-all shadow-sm">
+        <div>
+          <div class="aspect-video w-full bg-slate-200 dark:bg-slate-800 relative overflow-hidden">
+            <img src="assets/images/P6.png" alt="Administrador de bases de datos" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-background-dark/80 text-white font-mono text-[11px]">ABD</span>
+          </div>
+          <div class="p-5">
+            <h2 class="font-display text-xl font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">Administrador de bases de datos</h2>
+            <p class="mt-2 text-sm text-text-secondary-light dark:text-text-secondary-dark leading-relaxed">
+              Organización, integridad, consultas y resguardo de información estructurada para sistemas digitales.
+            </p>
+          </div>
+        </div>
+        <div class="px-5 pb-5 pt-2 border-t border-border-light/60 dark:border-border-dark/60">
+          <button type="button" data-modal-title="Administrador de bases de datos" data-modal-tag="P6 · Bases de Datos" data-modal-desc="Diseña esquemas relacionales, optimiza consultas y mantiene la consistencia de los datos a partir de lo aprendido en Bases de Datos." class="open-detail-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary hover:bg-primary/90 text-white text-sm font-medium transition-colors">
+            <span>Ver detalle</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- 07 · P7 -->
+      <article class="group bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-xl overflow-hidden flex flex-col justify-between hover:border-primary/60 transition-all shadow-sm">
+        <div>
+          <div class="aspect-video w-full bg-slate-200 dark:bg-slate-800 relative overflow-hidden">
+            <img src="assets/images/P7.png" alt="Ingeniero de calidad de software y pruebas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-background-dark/80 text-white font-mono text-[11px]">ICSYP</span>
+          </div>
+          <div class="p-5">
+            <h2 class="font-display text-xl font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">Ingeniero de calidad de software y pruebas</h2>
+            <p class="mt-2 text-sm text-text-secondary-light dark:text-text-secondary-dark leading-relaxed">
+              Verificación de funcionalidad, confiabilidad, usabilidad y estándares de calidad en productos de software.
+            </p>
+          </div>
+        </div>
+        <div class="px-5 pb-5 pt-2 border-t border-border-light/60 dark:border-border-dark/60">
+          <button type="button" data-modal-title="Ingeniero de calidad de software y pruebas" data-modal-tag="P7 · Tópicos de Calidad para el Diseño de Software" data-modal-desc="Evalúa y asegura que las aplicaciones cumplan criterios de calidad, estabilidad y desempeño mediante los principios de Tópicos de Calidad para el Diseño de Software." class="open-detail-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary hover:bg-primary/90 text-white text-sm font-medium transition-colors">
+            <span>Ver detalle</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- 08 · P8 -->
+      <article class="group bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-xl overflow-hidden flex flex-col justify-between hover:border-primary/60 transition-all shadow-sm">
+        <div>
+          <div class="aspect-video w-full bg-slate-200 dark:bg-slate-800 relative overflow-hidden">
+            <img src="assets/images/P8.png" alt="Diseñador de experiencia de usuario" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-background-dark/80 text-white font-mono text-[11px]">DEU</span>
+          </div>
+          <div class="p-5">
+            <h2 class="font-display text-xl font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">Diseñador de experiencia de usuario</h2>
+            <p class="mt-2 text-sm text-text-secondary-light dark:text-text-secondary-dark leading-relaxed">
+              Diseño de recorridos claros, interfaces usables y experiencias digitales centradas en las personas.
+            </p>
+          </div>
+        </div>
+        <div class="px-5 pb-5 pt-2 border-t border-border-light/60 dark:border-border-dark/60">
+          <button type="button" data-modal-title="Diseñador de experiencia de usuario" data-modal-tag="P8 · TCPEDS, DDYPA y AW" data-modal-desc="Mejora la claridad, navegación y usabilidad de sitios y aplicaciones digitales integrando Tópicos de Calidad para el Diseño de Software, Diseño Digital y Producción Audiovisual y Aplicaciones Web." class="open-detail-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary hover:bg-primary/90 text-white text-sm font-medium transition-colors">
+            <span>Ver detalle</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <nav aria-label="Volver a Inicio" class="fixed bottom-0 inset-x-0 z-40 w-full bg-surface-light/95 dark:bg-background-dark/95 backdrop-blur-md border-t border-border-light dark:border-border-dark">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="Inicio.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark hover:border-primary text-sm font-medium transition-colors">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+        <span>Volver a Inicio</span>
+      </a>
+      <span class="font-mono text-xs text-text-secondary-light dark:text-text-secondary-dark">Sección: Profesiones</span>
+    </div>
+  </nav>
+
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-2xl max-w-lg w-full p-6 shadow-xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="modal-tag" class="inline-block px-2.5 py-1 rounded-md bg-primary/10 text-primary font-mono text-xs font-semibold mb-2"></span>
+          <h3 id="modal-title" class="font-display text-2xl font-bold text-slate-900 dark:text-white"></h3>
+        </div>
+        <button id="close-modal-btn" type="button" aria-label="Cerrar" class="p-1.5 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:bg-slate-100 dark:hover:bg-background-dark">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <p id="modal-desc" class="mt-4 text-sm text-text-secondary-light dark:text-text-secondary-dark leading-relaxed"></p>
+      <div class="mt-6 flex items-center justify-end">
+        <button id="modal-cancel-btn" type="button" class="px-4 py-2 rounded-lg bg-primary hover:bg-primary/90 text-white text-sm font-medium">Cerrar</button>
+      
+      </div>
+    
+    </div>
+    
+  </div>
+
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      if (localStorage.getItem("evynedi-theme") === "light") htmlEl.classList.remove("dark");
+      document.getElementById("theme-toggle")?.addEventListener("click", () => {
+        const isDark = htmlEl.classList.toggle("dark");
+        localStorage.setItem("evynedi-theme", isDark ? "dark" : "light");
+      });
+
+      const menuBtn = document.getElementById("mobile-menu-btn");
+      const menu = document.getElementById("mobile-menu");
+      const menuIcon = document.getElementById("mobile-menu-icon");
+      menuBtn?.addEventListener("click", () => {
+        const expanded = !menu.classList.toggle("hidden");
+        menuBtn.setAttribute("aria-expanded", String(expanded));
+        menuIcon.textContent = expanded ? "close" : "menu";
+      });
+
+      const modal = document.getElementById("detail-modal");
+      const closeModal = () => { modal.classList.add("hidden"); modal.classList.remove("flex"); };
+      document.querySelectorAll(".open-detail-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.getElementById("modal-title").textContent = btn.dataset.modalTitle;
+          document.getElementById("modal-tag").textContent = btn.dataset.modalTag;
+          document.getElementById("modal-desc").textContent = btn.dataset.modalDesc;
+          modal.classList.remove("hidden");
+          modal.classList.add("flex");
+        });
+      });
+      document.getElementById("close-modal-btn")?.addEventListener("click", closeModal);
+      document.getElementById("modal-cancel-btn")?.addEventListener("click", closeModal);
+      modal?.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+    })();
+  </script>
+</body>
+</html>

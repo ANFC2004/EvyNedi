@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Inicio - EvyNedi</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500;600;700&family=Wix+Madefor+Display:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#137fec",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101922",
+            "surface-dark": "#16212c",
+            "surface-light": "#ffffff",
+            "border-dark": "#233648",
+            "border-light": "#e2e8f0",
+            "text-secondary-dark": "#92adc9",
+            "text-secondary-light": "#475569",
+          },
+          fontFamily: {
+            "display": ["Wix Madefor Display", "Instrument Sans", "sans-serif"],
+            "sans": ["Instrument Sans", "sans-serif"],
+            "mono": ["Red Hat Mono", "monospace"],
+          },
+          borderRadius: {
+            "DEFAULT": "0.5rem",
+            "lg": "0.75rem",
+            "xl": "1rem",
+            "full": "9999px",
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    body { font-family: 'Instrument Sans', sans-serif; }
+    .font-display { font-family: 'Wix Madefor Display', sans-serif; }
+    .font-mono { font-family: 'Red Hat Mono', monospace; }
+  </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased min-h-screen flex flex-col selection:bg-primary selection:text-white transition-colors duration-200">
+
+  <header class="sticky top-0 z-50 w-full bg-surface-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-border-light dark:border-border-dark">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 shrink-0 group focus:outline-none">
+        <div class="flex flex-col">
+          <span class="font-display font-bold text-xl tracking-tight text-slate-900 dark:text-white group-hover:text-primary transition-colors">EvyNedi</span>
+          <span class="text-[10px] font-mono uppercase tracking-wider text-text-secondary-light dark:text-text-secondary-dark hidden sm:block">Entornos Virtuales y Negocios Digitales</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-1 lg:gap-2">
+        <a href="index.html" class="px-3 py-2 rounded-lg text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-surface-dark transition-colors">Presentación</a>
+        <a href="Inicio.html" aria-current="page" class="px-3 py-2 rounded-lg text-sm font-semibold text-primary bg-primary/10 dark:bg-primary/20 transition-colors">Inicio</a>
+        <a href="Materias.html" class="px-3 py-2 rounded-lg text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-surface-dark transition-colors">Materias</a>
+        <a href="Profesiones.html" class="px-3 py-2 rounded-lg text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-surface-dark transition-colors">Profesiones</a>
+        <a href="Proyectos.html" class="px-3 py-2 rounded-lg text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-surface-dark transition-colors">Proyectos</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="theme-toggle" type="button" aria-label="Cambiar tema" class="p-2 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-surface-dark transition-colors focus:outline-none focus:ring-2 focus:ring-primary">
+          <span class="material-symbols-outlined dark:hidden text-[20px]">dark_mode</span>
+          <span class="material-symbols-outlined hidden dark:inline text-[20px]">light_mode</span>
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú" class="md:hidden p-2 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-surface-dark transition-colors">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-[24px]">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-surface-light dark:bg-surface-dark border-b border-border-light dark:border-border-dark px-4 pt-2 pb-4 space-y-1">
+      <a href="index.html" class="block px-3 py-2 rounded-lg text-base font-medium text-text-secondary-light dark:text-text-secondary-dark hover:bg-slate-100 dark:hover:bg-background-dark">Presentación</a>
+      <a href="Inicio.html" aria-current="page" class="block px-3 py-2 rounded-lg text-base font-semibold text-primary bg-primary/10 dark:bg-primary/20">Inicio</a>
+      <a href="Materias.html" class="block px-3 py-2 rounded-lg text-base font-medium text-text-secondary-light dark:text-text-secondary-dark hover:bg-slate-100 dark:hover:bg-background-dark">Materias</a>
+      <a href="Profesiones.html" class="block px-3 py-2 rounded-lg text-base font-medium text-text-secondary-light dark:text-text-secondary-dark hover:bg-slate-100 dark:hover:bg-background-dark">Profesiones</a>
+      <a href="Proyectos.html" class="block px-3 py-2 rounded-lg text-base font-medium text-text-secondary-light dark:text-text-secondary-dark hover:bg-slate-100 dark:hover:bg-background-dark">Proyectos</a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 pb-28">
+    <div class="mb-8">
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-primary/10 text-primary font-mono text-xs font-medium mb-3">
+        <span class="material-symbols-outlined text-[16px]">grid_view</span>
+        Inicio · Explora la carrera
+      </div>
+      <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+        ¿Qué sección deseas explorar?
+      </h1>
+      <p class="mt-2 text-text-secondary-light dark:text-text-secondary-dark max-w-2xl">
+        Cada sección es independiente. Selecciona la que prefieras para conocer las materias del plan de estudios, las profesiones de egreso o los proyectos realizados en la carrera.
+      </p>
+    </div>
+
+    <section aria-label="Secciones principales" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <a href="Materias.html" class="group p-6 rounded-2xl bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark hover:border-primary transition-all flex flex-col justify-between shadow-sm">
+        <div>
+          <div class="flex items-center justify-between mb-5">
+            <span class="inline-flex p-3 rounded-xl bg-primary/10 text-primary material-symbols-outlined text-[28px]">menu_book</span>
+            <span class="font-mono text-xs text-text-secondary-light dark:text-text-secondary-dark">SECCIÓN · MATERIAS</span>
+          </div>
+          <h2 class="font-display text-2xl font-bold group-hover:text-primary transition-colors">Materias</h2>
+          <p class="mt-2 text-sm text-text-secondary-light dark:text-text-secondary-dark leading-relaxed">
+            Consulta las asignaturas que forman parte de la carrera, su enfoque y los temas principales que aborda cada una.
+          </p>
+        </div>
+        <span class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+          <span>Explorar Materias</span>
+          <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+        </span>
+      </a>
+
+      <a href="Profesiones.html" class="group p-6 rounded-2xl bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark hover:border-primary transition-all flex flex-col justify-between shadow-sm">
+        <div>
+          <div class="flex items-center justify-between mb-5">
+            <span class="inline-flex p-3 rounded-xl bg-primary/10 text-primary material-symbols-outlined text-[28px]">work</span>
+            <span class="font-mono text-xs text-text-secondary-light dark:text-text-secondary-dark">SECCIÓN · PROFESIONES</span>
+          </div>
+          <h2 class="font-display text-2xl font-bold group-hover:text-primary transition-colors">Profesiones</h2>
+          <p class="mt-2 text-sm text-text-secondary-light dark:text-text-secondary-dark leading-relaxed">
+            Conoce los puestos, roles laborales y áreas profesionales en las que puedes desempeñarte al egresar.
+          </p>
+        </div>
+        <span class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+          <span>Explorar Profesiones</span>
+          <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+        </span>
+      </a>
+
+      <a href="Proyectos.html" class="group p-6 rounded-2xl bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark hover:border-primary transition-all flex flex-col justify-between shadow-sm">
+        <div>
+          <div class="flex items-center justify-between mb-5">
+            <span class="inline-flex p-3 rounded-xl bg-primary/10 text-primary material-symbols-outlined text-[28px]">deployed_code</span>
+            <span class="font-mono text-xs text-text-secondary-light dark:text-text-secondary-dark">SECCIÓN · PROYECTOS</span>
+          </div>
+          <h2 class="font-display text-2xl font-bold group-hover:text-primary transition-colors">Proyectos y Prácticas</h2>
+          <p class="mt-2 text-sm text-text-secondary-light dark:text-text-secondary-dark leading-relaxed">
+            Revisa los proyectos, prototipos y prácticas desarrolladas por estudiantes y grupos de la carrera.
+          </p>
+        </div>
+        <span class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+          <span>Explorar Proyectos</span>
+          <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+        </span>
+      </a>
+    </section>
+  </main>
+
+  <nav aria-label="Volver" class="fixed bottom-0 inset-x-0 z-40 w-full bg-surface-light/95 dark:bg-background-dark/95 backdrop-blur-md border-t border-border-light dark:border-border-dark">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark hover:border-primary text-sm font-medium transition-colors">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+        <span>Volver</span>
+      </a>
+      <span class="font-mono text-xs text-text-secondary-light dark:text-text-secondary-dark">Inicio · Selección libre</span>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      if (localStorage.getItem("evynedi-theme") === "light") htmlEl.classList.remove("dark");
+      document.getElementById("theme-toggle")?.addEventListener("click", () => {
+        const isDark = htmlEl.classList.toggle("dark");
+        localStorage.setItem("evynedi-theme", isDark ? "dark" : "light");
+      });
+      const menuBtn = document.getElementById("mobile-menu-btn");
+      const menu = document.getElementById("mobile-menu");
+      const menuIcon = document.getElementById("mobile-menu-icon");
+      menuBtn?.addEventListener("click", () => {
+        const expanded = !menu.classList.toggle("hidden");
+        menuBtn.setAttribute("aria-expanded", String(expanded));
+        menuIcon.textContent = expanded ? "close" : "menu";
+      });
+    })();
+  </script>
+</body>
+</html>
